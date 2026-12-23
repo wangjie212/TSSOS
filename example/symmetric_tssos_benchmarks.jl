@@ -6,11 +6,11 @@ include("symmetric_tssos_benchmark_tools.jl")
 #####################################################
 
 n = 6
-X,f,G,r = build_ising_quartic(n, a=1.0, b=0.5, c=-1.0, d=0.2)
+X,f,g,G,r = build_ising_quartic(n, a=1.0, b=0.5, c=-1.0, d=0.2)
 pop = [f, g]
 
 # dense
-opt0,data0 = tssos(pop, X, r, numeq=0, TS=false)
+opt0,sol0,data0 = tssos(pop, X, r, numeq=0, TS=false)
 
 # sign symmetry
 opt1,sol1,data1 = tssos(pop, X, r, numeq=0, TS="signsymmetry")
@@ -38,7 +38,7 @@ opt_higher5,data5 = tssos_symmetry(data5, TS="block")
 
 p,q = 2,3
 n = p*q
-X,f,G,r = build_grid_quartic(p, q, a=1.0, b=0.5, c=-1.0, d=0.2, opt=:spin)
+X,f,g,G,r = build_grid_quartic(p, q, a=1.0, b=0.5, c=-1.0, d=0.2, opt=:spin)
 pop = [f, g]
 
 # opt (:smooth, :magnet, :spin)
@@ -46,7 +46,7 @@ pop = [f, g]
 
 
 # dense
-opt0,data0 = tssos(pop, X, r, numeq=1, TS=false)
+opt0,sol0,data0 = tssos(pop, X, r, numeq=1, TS=false)
 
 # sign symmetry
 opt1,sol1,data1 = tssos(pop, X, r, numeq=1, TS="signsymmetry")
@@ -78,11 +78,11 @@ X,f,G,r = build_symmetric_quartic(n)
 
 # tssos (max chordal ext)
 opt,sol,data = tssos([f], X, r, numeq=0, TS="block")
-opt_higher,data = tssos(data, TS="block")
+opt_higher,sol,data = tssos(data, TS="block")
 
 # tssos (approx chordal ext)
 opt,sol,data = tssos([f], X, r, numeq=0, TS="MD")
-opt_higher,data_higher = tssos(data, TS="MD")
+opt_higher,sol_higher,data_higher = tssos(data, TS="MD")
 
 # symmetry + tssos (max chordal ext, WITH diagonal squares)
 opt,data = tssos_symmetry([f], X, r, G, numeq=0, TS="block", DiagSquare=true)

@@ -2,6 +2,7 @@ module TSSOS
 
 using Base.Threads
 using JuMP
+using MosekTools
 using Graphs
 using DynamicPolynomials
 using MultivariatePolynomials
